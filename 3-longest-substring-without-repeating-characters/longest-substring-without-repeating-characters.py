@@ -4,14 +4,16 @@ class Solution(object):
         :type s: str
         :rtype: int
         """
+        #sliding window + hashmap
         left=0
-        seen=set()
+        seen={}
         longest=0
 
         for right in range(len(s)):
-            while s[right] in seen:
-                seen.remove(s[left])
-                left+=1
-            seen.add(s[right])
-            longest=max(longest, right-left+1)
+            c=s[right]
+            if c in seen and seen[c]>=left:
+                left=seen[c]+1
+            seen[c]=right
+            longest=max(longest,right-left+1)
+            
         return longest
